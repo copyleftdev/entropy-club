@@ -57,7 +57,7 @@ def page(a, m, club):
     info = f"<section><h1>{a['item']}</h1><p>Selected finish: <b>{colors[sel]}</b></p>{offers}<aside>{terms}</aside><details><summary>Delivery &amp; returns</summary>Shipping $12.00 · Returns within 30 days.</details></section>"
     url = f"/world/{seed}?v=1&m={m}"
     nav = (
-        f'<nav><strong>▦ ENTROPY CLUB</strong><a href="/">New ↗</a><form action="/seed"><input name="s" aria-label="Seed" value="{seed}" required maxlength="64" pattern="[A-Za-z0-9_\\-]+"><button>Go</button></form><a href="/world/{seed}?v=1&m={(m + 1) % 3}">Mutate</a><a href="{url}">Pin URL</a><a href="/render/{seed}?v=1&m={m}">Clean</a><button id="inspect">Inspect</button></nav><output hidden></output><script defer src="/club.js"></script>'
+        f'<nav><strong>▦ ENTROPY CLUB</strong><a href="/">New ↗</a><a href="/hard.html">Hard ↗</a><form action="/seed"><input name="s" aria-label="Seed" value="{seed}" required maxlength="64" pattern="[A-Za-z0-9_\\-]+"><button>Go</button></form><a href="/world/{seed}?v=1&m={(m + 1) % 3}">Mutate</a><a href="{url}">Pin URL</a><a href="/render/{seed}?v=1&m={m}">Clean</a><button id="inspect">Inspect</button></nav><output hidden></output><script defer src="/club.js"></script>'
         if club
         else ""
     )
@@ -68,7 +68,19 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path
         mime = "text/html"
-        if path == "/health":
+        if path.split("?", 1)[0] in ("/hard.html", "/hard.js"):
+            asset = path.split("?", 1)[0][1:]
+            try:
+                data = (Path(__file__).parent / "docs" / asset).read_text(encoding="utf8")
+            except FileNotFoundError:
+                self.send_error(404)
+                return
+            except (OSError, UnicodeDecodeError):
+                self.send_error(500)
+                return
+            if asset.endswith(".js"):
+                mime = "text/javascript"
+        elif path == "/health":
             data = "ok"
             mime = "text/plain"
         elif path in ("/style.css", "/club.js"):

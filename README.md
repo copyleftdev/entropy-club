@@ -2,6 +2,10 @@
 
 [Explore Entropy Club](https://copyleftdev.github.io/entropy-club/) or [open the shannon seed](https://copyleftdev.github.io/entropy-club/?s=shannon&v=1&m=0). The GitHub Pages demo generates worlds in your browser. Use Pin URL to share one, or Mutate to keep its prices and change its layout. Run the scorer locally.
 
+## Hard mode (01)
+
+Open `/hard.html?s=shannon&r=0` on localhost with JavaScript enabled. Switch bulletin changes the decision without changing any price node; Lose update removes decisive evidence. Clean strips the controls. Score the exact price span ID or `review` with `python hard.py shannon 0 review` (exit 0 correct, 1 incorrect). Revisions 0 and 1 are matched opposites; 2 is a missing-evidence control. Keep siblings together, hide URLs, scripts and scorer IDs from inference, and measure complete pairs separately. Run `python check_hard.py http://127.0.0.1:18787/hard.html` with Playwright Chromium installed.
+
 ## Run the gym
 
     git clone https://github.com/copyleftdev/entropy-club.git

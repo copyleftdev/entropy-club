@@ -2,6 +2,8 @@ FROM python:3.14-slim
 WORKDIR /app
 ENV BIND=0.0.0.0 PYTHONDONTWRITEBYTECODE=1
 COPY engine.py web.py score.py test_gym.py club.js style.css ./
+COPY hard.py test_hard.py ./
+COPY docs/hard.* ./docs/
 USER 10001:10001
 RUN python -m unittest
 EXPOSE 8080
