@@ -1,0 +1,6 @@
+services:
+  gym:
+    build: .
+    ports: ["127.0.0.1:${GYM_PORT:-18787}:8080"]
+    read_only: true
+    cap_drop: [ALL]
